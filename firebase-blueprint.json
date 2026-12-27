@@ -1,0 +1,143 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User preferences, custom AI instructions, and theme selection for Mimo.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Authentication UID."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Display name shown in the greeting and header."
+        },
+        "customInstructions": {
+          "type": "string",
+          "description": "Optional custom instructions applied to Gemini responses."
+        },
+        "defaultMode": {
+          "type": "string",
+          "enum": ["general", "creative", "coder", "study", "concise"],
+          "description": "Default assistant persona mode."
+        },
+        "themeStyle": {
+          "type": "string",
+          "enum": ["obsidian", "cobalt"],
+          "description": "Visual theme style: dark luminous obsidian or royal cobalt blue."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "displayName", "customInstructions", "defaultMode", "themeStyle", "createdAt", "updatedAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "A persistent AI chat thread owned by a single user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Authentication UID."
+        },
+        "title": {
+          "type": "string",
+          "description": "Conversation title shown in the sidebar history."
+        },
+        "preview": {
+          "type": "string",
+          "description": "Short preview snippet of the latest message."
+        },
+        "assistantMode": {
+          "type": "string",
+          "enum": ["general", "creative", "coder", "study", "concise"],
+          "description": "Assistant mode used for this conversation."
+        },
+        "pinned": {
+          "type": "boolean",
+          "description": "Whether the conversation is pinned to the top of history."
+        },
+        "messageCount": {
+          "type": "integer",
+          "description": "Total number of messages stored in this conversation."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "title", "preview", "assistantMode", "pinned", "messageCount", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "An individual user or model message inside a conversation.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Authentication UID."
+        },
+        "conversationId": {
+          "type": "string",
+          "description": "Parent conversation document ID."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "model"],
+          "description": "Message author role."
+        },
+        "text": {
+          "type": "string",
+          "description": "Markdown-formatted message text."
+        },
+        "hasAttachment": {
+          "type": "boolean",
+          "description": "Indicates if an image attachment was included with this message."
+        },
+        "attachmentNote": {
+          "type": "string",
+          "description": "Optional short label describing an attached image."
+        },
+        "sequence": {
+          "type": "integer",
+          "description": "Monotonically increasing message sequence number within the conversation."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "conversationId", "role", "text", "hasAttachment", "sequence", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User settings and custom AI profile."
+    },
+    "/users/{userId}/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "User's AI chat conversation threads."
+    },
+    "/users/{userId}/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Messages belonging to a specific user conversation."
+    }
+  }
+}

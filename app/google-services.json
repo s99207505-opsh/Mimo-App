@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "591330293514",
+    "project_id": "mimo-240d6",
+    "storage_bucket": "mimo-240d6.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:591330293514:android:c081b6794bb4612500acf3",
+        "android_client_info": {
+          "package_name": "com.aistudio.luminaai.qvtxrk"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "591330293514-jem4unhcdqm2g3j0h066kkgtpnnc9m0j.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCs798lEuC4QgpvVNdKAzq_rEErIiHpAp4"
+        }
+      ]
+    }
+  ],
+  "configuration_version": "1"
+}

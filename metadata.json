@@ -1,0 +1,6 @@
+{
+  "name": "Mimo",
+  "description": "Assistente de IA Mimo com DeepSearch, modo Think, visão multimodal, voz ao vivo, geração de imagens e conversas sincronizadas na nuvem.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
